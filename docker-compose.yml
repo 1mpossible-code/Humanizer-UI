@@ -1,0 +1,14 @@
+services:
+  humanizer-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: humanizer-web
+    ports:
+      - "8080:8080"
+    environment:
+      HUMANIZE_SCRIPT: /app/humanize.sh
+      HUMANIZE_HOST: 0.0.0.0
+      HUMANIZE_PORT: 8080
+      HUMANIZE_TIMEOUT: 90
+    restart: unless-stopped
